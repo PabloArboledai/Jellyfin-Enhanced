@@ -4686,6 +4686,11 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Controllers
                 JellyseerrBaseUrl = jellyseerrBaseUrl,
                 JellyseerrUrlMappings = jellyseerrUrlMappings,
 
+                // CiverPlay fork: sidebar entries (Enhanced Panel section and
+                // Bookmarks link) are admin-only. Computed per request from the
+                // caller's role; anonymous and non-admin callers get false.
+                SidebarEntriesEnabled = IsAdminUser(),
+
                 // Bookmarks Settings
                 config.BookmarksEnabled,
                 config.BookmarksUsePluginPages,

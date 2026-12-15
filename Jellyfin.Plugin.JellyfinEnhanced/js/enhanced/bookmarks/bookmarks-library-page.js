@@ -246,6 +246,9 @@
    * Injects the Bookmarks navigation item into the sidebar.
    */
   function injectNavigation() {
+    // CiverPlay fork: no Bookmarks sidebar link for non-admins (the
+    // Bookmarks feature itself stays enabled outside the sidebar).
+    if (JE?.pluginConfig?.SidebarEntriesEnabled !== true) return;
     if (!JE?.pluginConfig?.BookmarksEnabled) return;
     if (isPluginPagesActive()) return;
     if (JE?.pluginConfig?.BookmarksUseCustomTabs) return;

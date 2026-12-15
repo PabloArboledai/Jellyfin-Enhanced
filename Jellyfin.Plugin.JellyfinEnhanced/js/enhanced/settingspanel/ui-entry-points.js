@@ -25,6 +25,10 @@
      * Adds the "Jellyfin Enhanced" menu button to the sidebar.
      */
     JE.addPluginMenuButton = () => {
+        // CiverPlay fork: admin-only sidebar entries. The server computes
+        // SidebarEntriesEnabled from the caller's role; fail closed so the
+        // section/link nodes are never created for non-admins.
+        if (JE.pluginConfig?.SidebarEntriesEnabled !== true) return;
         const addMenuButton = (sidebar) => {
             let jellyfinEnhancedSection = sidebar.querySelector('.jellyfinEnhancedSection');
 
